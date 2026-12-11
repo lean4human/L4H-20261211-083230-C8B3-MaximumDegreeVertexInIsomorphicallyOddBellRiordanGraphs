@@ -24,6 +24,30 @@
           "value": "猜想断言，仅由图的阶数就可以指定一个最大度顶点，且该结论对这类图的所有生成级数统一成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The least order is two and its exponent is zero. The lower bound includes a power endpoint and the upper bound excludes it. The adjacency diagonal is zero and degree ties are allowed.",
+        "correspondence": {
+          "conclusion": "Each vertex has degree at most that of the vertex labelled one more than the greatest power of two at most the order minus one. The inequality permits ties.",
+          "correspondence": "Subtracting one from each paper label gives the Lean indices and preserves the coefficient rule and degree sums. The power bounds give the floor of the base two logarithm of order minus one.",
+          "definitions": "Definition Two dot Two and Equation Two give the binary adjacency. Definition Two dot Three, Theorem Two dot Four, Section Two on Bell type, and Definition Two dot Nine with Lemma Two dot Eleven fix the graph class.",
+          "hypotheses": "The order is at least two. Consecutive powers of two determine the exponent, and the generating series is integral with odd constant coefficient and the stated recurrence on odd coefficients.",
+          "reviewer": "site-review-rbPXtK4uL9dXIqgbyiVbTk4YeIqTSGdiI2WsU6TfDO0",
+          "scope": "The four authors pose this as a separate vertex-degree question. The graph class follows the ordered decomposition and explicit coefficient characterization in their paper.",
+          "source_statement": "Conjecture Four dot Eight in Section Four of the first arXiv version, on printed and PDF page eighteen, says that the designated label achieves maximum degree in every io-decomposable graph of Bell type."
+        },
+        "dependencies": "The frozen target imports Mathlib for power series, arithmetic and finite sums. It states the paper’s conjecture directly.",
+        "domains": "The order, exponent, coefficient indices and zero-based vertex indices are natural numbers. The generating series ranges over integer formal power series. The vertex quantifier is restricted by the order.",
+        "evidence": {
+          "audit_sha256": "b4b17a8ab3a1b9ceea919071b289ffbba4661e8f89c7d1b25df49267f993a032",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8ba44209cf945302f54c0770471a6da2daec7a7f70a9087b94510ef80911927"
+        },
+        "nonvacuity": "At every order at least two the series whose coefficients are all one satisfies the parity assumptions. The order two instance has one edge and each vertex has degree one.",
+        "preparer": "site-publication-51b384c0797c2428f21db21d0005fd410de335c0",
+        "reviewer": "site-review-rbPXtK4uL9dXIqgbyiVbTk4YeIqTSGdiI2WsU6TfDO0",
+        "source_sha256": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06",
+        "target_digest": "2365aa5876e733add12f788ecfca77762316face7a86a13f27dc579e4742e944"
+      },
       "source": {
         "authors": [
           "Gi-Sang Cheon",
@@ -37,7 +61,7 @@
         "revision": "51b384c0797c2428f21db21d0005fd410de335c0",
         "sha256": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2365aa5876e733add12f788ecfca77762316face7a86a13f27dc579e4742e944"
     }
   }
