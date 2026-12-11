@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083230-C8B3-MaximumDegreeVertexInIsomorphicallyOddBellRiordanGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $p=\\lfloor\\log_2(n-1)\\rfloor$. In every graph satisfying the assumptions below, the vertex labelled $2^p+1$ attains the maximum degree. Thus $$\\forall v\\in[n],\\qquad \\sum_{j=1}^{n}A_{vj}\\leq \\sum_{j=1}^{n}A_{2^p+1,j}.$$ Other vertices may attain the same degree.",
+          "title": "A maximum-degree vertex in io-decomposable Bell-type Riordan graphs",
+          "value": "The conjecture identifies a specific vertex of maximum degree from the order of the graph, uniformly over the generating series."
+        },
+        "zh": {
+          "statement": "令 $p=\\lfloor\\log_2(n-1)\\rfloor$。对满足下列假设的每个图，标号 $2^p+1$ 的顶点均达到最大度。即 $$\\forall v\\in[n],\\qquad \\sum_{j=1}^{n}A_{vj}\\leq \\sum_{j=1}^{n}A_{2^p+1,j}.$$ 其他顶点也可以达到同一度数。",
+          "title": "io 可分解贝尔型 Riordan 图的一个最大度顶点",
+          "value": "猜想断言，仅由图的阶数就可以指定一个最大度顶点，且该结论对这类图的所有生成级数统一成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gi-Sang Cheon",
+          "Ji-Hwan Jung",
+          "Sergey Kitaev",
+          "Seyed Ahmad Mojallal"
+        ],
+        "locator": "Section Four on vertex degrees, Conjecture Four dot Eight, page eighteen.",
+        "path": "README.md",
+        "prior_credit": "Cheon, Jung, Kitaev, and Mojallal posed the conjecture in the first version of Riordan graphs II: Spectral properties. They credit their earlier joint work on the structural properties of Riordan graphs for the decomposition and its coefficient characterization.",
+        "revision": "51b384c0797c2428f21db21d0005fd410de335c0",
+        "sha256": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06"
+      },
+      "state": "preparing",
+      "target_digest": "2365aa5876e733add12f788ecfca77762316face7a86a13f27dc579e4742e944"
+    }
+  }
 }
