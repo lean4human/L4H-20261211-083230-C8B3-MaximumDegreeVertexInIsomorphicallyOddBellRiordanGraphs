@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\geq 2$ be an integer and let $g(z)\\in\\mathbb{Z}[[z]]$.",
+      "id": "order-and-series",
+      "lean_fragment": "  ∀ (n p : ℕ) (g : PowerSeries ℤ),\n    2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $p=\\lfloor\\log_2(n-1)\\rfloor$.",
+      "id": "power-of-two-window",
+      "lean_fragment": "    2 ^ p ≤ n - 1 →\n    n - 1 < 2 ^ (p + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $f(z)=zg(z)$. The Bell-type Riordan graph $G_n(g,zg)$ has labelled vertex set $[n]=\\{1,\\ldots,n\\}$ and symmetric adjacency matrix $A$. Its diagonal is zero. For $1\\leq j<i\\leq n$, the entry $A_{ij}=A_{ji}$ is the unique element of $\\{0,1\\}$ satisfying $$A_{ij}\\equiv [z^{i-2}]\\,g(z)f(z)^{j-1}\\pmod{2}.$$",
+      "id": "bell-adjacency",
+      "lean_fragment": "    let adjacency : ℕ → ℕ → ℕ := fun i j =>\n      if j < i then\n        Int.toNat (PowerSeries.coeff (i - 1) (g * (PowerSeries.X * g) ^ j) % 2)\n      else if i < j then\n        Int.toNat (PowerSeries.coeff (j - 1) (g * (PowerSeries.X * g) ^ i) % 2)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its conditions are $$[z^0]g(z)\\equiv 1\\pmod{2},\\qquad [z^{2k+1}]g(z)\\equiv [z^k]g(z)\\pmod{2}\\quad\\text{for all integers }k\\geq 0.$$ The first condition gives properness.",
+      "id": "properness",
+      "lean_fragment": "    PowerSeries.coeff 0 g % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the proper io-decomposable Bell-type class given by the coefficient characterization in Lemma Two dot Eleven of the source. Its conditions are $$[z^0]g(z)\\equiv 1\\pmod{2},\\qquad [z^{2k+1}]g(z)\\equiv [z^k]g(z)\\pmod{2}\\quad\\text{for all integers }k\\geq 0.$$ The first condition gives properness. The even-labelled vertices induce an edgeless graph, and the odd-labelled vertices induce $G_{\\lceil n/2\\rceil}(g,zg)$ under the relabelling $2r-1\\mapsto r$.",
+      "id": "io-decomposition",
+      "lean_fragment": "    PowerSeries.coeff 0 g % 2 = 1 →\n    (∀ k : ℕ, PowerSeries.coeff (2 * k + 1) g % 2 = PowerSeries.coeff k g % 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In every graph satisfying the assumptions below, the vertex labelled $2^p+1$ attains the maximum degree.",
+      "id": "designated-vertex",
+      "lean_fragment": "    ∀ i : ℕ, i < n → degree i ≤ degree (2 ^ p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $p=\\lfloor\\log_2(n-1)\\rfloor$. In every graph satisfying the assumptions below, the vertex labelled $2^p+1$ attains the maximum degree. Thus $$\\forall v\\in[n],\\qquad \\sum_{j=1}^{n}A_{vj}\\leq \\sum_{j=1}^{n}A_{2^p+1,j}.$$ Other vertices may attain the same degree.",
+      "id": "degree-comparison",
+      "lean_fragment": "    let degree : ℕ → ℕ := fun i => (Finset.range n).sum (fun j => adjacency i j)\n    ∀ i : ℕ, i < n → degree i ≤ degree (2 ^ p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51b384c0797c2428f21db21d0005fd410de335c0",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes the vertex labelled one more than the greatest power of two at most the order minus one. It asks whether that vertex has maximum degree in every proper graph in the class, allowing ties.",
+      "credit": "Gi-Sang Cheon, Ji-Hwan Jung, Sergey Kitaev, and Seyed Ahmad Mojallal proposed the conjecture in the first arXiv version of Riordan graphs II on spectral properties. They cite their earlier joint paper on structural properties for the decomposition and coefficient characterization.",
+      "motivation": "The odd decomposition of Bell-type Riordan graphs suggests that the order alone may identify a vertex whose degree is as large as any other vertex’s throughout the class.",
+      "statement": "Set $p=\\lfloor\\log_2(n-1)\\rfloor$. In every graph satisfying the assumptions below, the vertex labelled $2^p+1$ attains the maximum degree. Thus $$\\forall v\\in[n],\\qquad \\sum_{j=1}^{n}A_{vj}\\leq \\sum_{j=1}^{n}A_{2^p+1,j}.$$ Other vertices may attain the same degree.",
+      "title": "A maximum-degree vertex in io-decomposable Bell-type Riordan graphs"
+    },
+    "zh": {
+      "contribution": "本题取不超过图的阶数减一的最大二的幂，再加一作为指定顶点的标号。它询问该顶点是否在类中的每个正规图内都达到最大度，允许并列。",
+      "credit": "Gi-Sang Cheon、Ji-Hwan Jung、Sergey Kitaev 和 Seyed Ahmad Mojallal 在研究 Riordan 图谱性质的第二篇论文的 arXiv 第一版提出这个猜想。他们将分解和系数刻画归于此前合著的 Riordan 图结构性质论文。",
+      "motivation": "贝尔型 Riordan 图的奇偶分解提示，在这类图中也许只凭图的阶数，就能指定一个度数不低于任何其他顶点的标号。",
+      "statement": "令 $p=\\lfloor\\log_2(n-1)\\rfloor$。对满足下列假设的每个图，标号 $2^p+1$ 的顶点均达到最大度。即 $$\\forall v\\in[n],\\qquad \\sum_{j=1}^{n}A_{vj}\\leq \\sum_{j=1}^{n}A_{2^p+1,j}.$$ 其他顶点也可以达到同一度数。",
+      "title": "io 可分解贝尔型 Riordan 图的一个最大度顶点"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083230-C8B3-MaximumDegreeVertexInIsomorphicallyOddBellRiordanGraphs",
+  "review_scope": {
+    "boundary_cases": "The least order is two and its exponent is zero. The lower bound includes a power endpoint and the upper bound excludes it. The adjacency diagonal is zero and degree ties are allowed.",
+    "correspondence": {
+      "conclusion": "Each vertex has degree at most that of the vertex labelled one more than the greatest power of two at most the order minus one. The inequality permits ties.",
+      "correspondence": "Subtracting one from each paper label gives the Lean indices and preserves the coefficient rule and degree sums. The power bounds give the floor of the base two logarithm of order minus one.",
+      "definitions": "Definition Two dot Two and Equation Two give the binary adjacency. Definition Two dot Three, Theorem Two dot Four, Section Two on Bell type, and Definition Two dot Nine with Lemma Two dot Eleven fix the graph class.",
+      "hypotheses": "The order is at least two. Consecutive powers of two determine the exponent, and the generating series is integral with odd constant coefficient and the stated recurrence on odd coefficients.",
+      "reviewer": "site-review-rbPXtK4uL9dXIqgbyiVbTk4YeIqTSGdiI2WsU6TfDO0",
+      "scope": "The four authors pose this as a separate vertex-degree question. The graph class follows the ordered decomposition and explicit coefficient characterization in their paper.",
+      "source_statement": "Conjecture Four dot Eight in Section Four of the first arXiv version, on printed and PDF page eighteen, says that the designated label achieves maximum degree in every io-decomposable graph of Bell type."
+    },
+    "dependencies": "The frozen target imports Mathlib for power series, arithmetic and finite sums. It states the paper’s conjecture directly.",
+    "domains": "The order, exponent, coefficient indices and zero-based vertex indices are natural numbers. The generating series ranges over integer formal power series. The vertex quantifier is restricted by the order.",
+    "nonvacuity": "At every order at least two the series whose coefficients are all one satisfies the parity assumptions. The order two instance has one edge and each vertex has degree one.",
+    "preparer": "site-publication-51b384c0797c2428f21db21d0005fd410de335c0",
+    "reviewer": "site-review-rbPXtK4uL9dXIqgbyiVbTk4YeIqTSGdiI2WsU6TfDO0",
+    "source_sha256": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06",
+    "target_digest": "2365aa5876e733add12f788ecfca77762316face7a86a13f27dc579e4742e944"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gi-Sang Cheon",
+      "Ji-Hwan Jung",
+      "Sergey Kitaev",
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "Section Four on vertex degrees, Conjecture Four dot Eight, page eighteen.",
+    "path": "README.md",
+    "prior_credit": "Cheon, Jung, Kitaev, and Mojallal posed the conjecture in the first version of Riordan graphs II: Spectral properties. They credit their earlier joint work on the structural properties of Riordan graphs for the decomposition and its coefficient characterization.",
+    "revision": "51b384c0797c2428f21db21d0005fd410de335c0",
+    "sha256": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06"
+  },
+  "source_digest": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06",
+  "sources": {
+    "README.md": {
+      "sha256": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n p : ℕ) (g : PowerSeries ℤ),\n    2 ≤ n →\n    2 ^ p ≤ n - 1 →\n    n - 1 < 2 ^ (p + 1) →\n    PowerSeries.coeff 0 g % 2 = 1 →\n    (∀ k : ℕ, PowerSeries.coeff (2 * k + 1) g % 2 = PowerSeries.coeff k g % 2) →\n    let adjacency : ℕ → ℕ → ℕ := fun i j =>\n      if j < i then\n        Int.toNat (PowerSeries.coeff (i - 1) (g * (PowerSeries.X * g) ^ j) % 2)\n      else if i < j then\n        Int.toNat (PowerSeries.coeff (j - 1) (g * (PowerSeries.X * g) ^ i) % 2)\n      else 0\n    let degree : ℕ → ℕ := fun i => (Finset.range n).sum (fun j => adjacency i j)\n    ∀ i : ℕ, i < n → degree i ≤ degree (2 ^ p)\n",
+    "state": "preparing",
+    "target_digest": "2365aa5876e733add12f788ecfca77762316face7a86a13f27dc579e4742e944"
+  },
+  "target_id": "proposition"
+}

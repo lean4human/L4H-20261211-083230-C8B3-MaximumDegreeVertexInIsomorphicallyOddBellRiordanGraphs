@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order two the exponent is zero. At order one the logarithm of order minus one is undefined.",
+      "clause": "order-and-series",
+      "conclusion": "The statement covers every graph in the stated class and allows unbounded orders and infinite series.",
+      "definitions": "Graph labels run from one through the order. The indeterminate belongs to the ring of integer formal power series.",
+      "dependencies": "Definition Two dot Two uses integral Riordan data. The opening of Section Four fixes the logarithm convention and its domain.",
+      "hypotheses": "The lower bound on the order gives a positive argument for the logarithm. Separate clauses specify the Bell parity conditions.",
+      "nonvacuity": "At every allowed order the formal series whose coefficients are all one satisfies both parity hypotheses.",
+      "quantifiers": "Every integer order at least two and every integer formal power series are universally quantified. The auxiliary exponent is constrained in the next clause.",
+      "scope_and_credit": "This is the domain of the four paper authors’ Conjecture Four dot Eight in the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When order minus one is a power of two, the equality selects its exponent. The strict upper bound excludes the preceding exponent.",
+      "clause": "power-of-two-window",
+      "conclusion": "The degree comparison uses the exponent fixed at the beginning of the paper’s section on vertex degrees.",
+      "definitions": "The floor of the base two logarithm of order minus one indexes the interval between consecutive powers of two that contains that positive integer.",
+      "dependencies": "The opening of Section Four on page sixteen fixes the logarithm. The conversion uses elementary properties of powers of two.",
+      "hypotheses": "The order is at least two, so natural subtraction by one is exact. The power interval includes its lower endpoint and excludes its upper endpoint.",
+      "nonvacuity": "Every positive integer has such a power interval. At order two exponent zero satisfies the lower equality and strict upper bound.",
+      "quantifiers": "Lean quantifies over natural exponents. For each allowed order exactly one exponent satisfies both inequalities.",
+      "scope_and_credit": "The exponent is fixed by the order alone, as in Conjecture Four dot Eight, uniformly for all generating series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first lower-triangular entry uses coefficient degree and power zero. At equal labels both strict branches fail and the entry is zero.",
+      "clause": "bell-adjacency",
+      "conclusion": "The integer remainder with positive divisor two gives zero or one. Conversion to a natural preserves it. Reflection with zero diagonal gives the simple graph.",
+      "definitions": "The second Bell parameter is the formal variable times the generating series. Decrementing both labels gives the Lean coefficient index and power.",
+      "dependencies": "Definition Two dot Two and Equation Two give binary adjacency on page three. Section Two identifies the Bell parameter on page five.",
+      "hypotheses": "In the lower branch the larger Lean index is at least one, so subtracting one gives the intended coefficient degree.",
+      "nonvacuity": "At order two and odd constant coefficient the two off-diagonal entries are one, forming the single consecutive-label edge.",
+      "quantifiers": "The coefficient rule applies to every pair of distinct labels. The lower triangle determines both entries for each pair.",
+      "scope_and_credit": "Binary adjacency defines the graph for the vertex-degree conjecture. The paper also uses this rule in its separate inertia question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the binary block is one by one. Its only diagonal entry is the constant coefficient reduced modulo two.",
+      "clause": "properness",
+      "conclusion": "A constant coefficient of residue one is equivalent to properness for Bell type and supplies every consecutive-label edge.",
+      "definitions": "Properness means invertibility of the leading binary Riordan matrix. Its diagonal entries for Bell type are powers of the constant coefficient.",
+      "dependencies": "Definition Two dot Three on page four supplies properness. Definition Two dot Nine assumes it before defining the class on page six.",
+      "hypotheses": "The first coefficient of the second Bell parameter equals the constant coefficient of the first, so oddness supplies both parity conditions.",
+      "nonvacuity": "The series with all coefficients equal to one has odd constant coefficient and satisfies the odd-coefficient recurrence.",
+      "quantifiers": "The constant coefficient condition holds for each admitted generating series at every order at least two.",
+      "scope_and_credit": "Properness is part of the class in the original conjecture and is retained explicitly in the frozen Lean proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only coefficients through order minus two affect the graph. The first column of the ordered odd block detects each visible odd coefficient. Beyond that cutoff, the recurrence assigns odd coefficients from smaller indices.",
+      "clause": "io-decomposition",
+      "conclusion": "The recurrence makes the ordered odd block the same smaller Bell graph. Each finite graph with that labelled block admits a series satisfying the full recurrence.",
+      "definitions": "Theorem Two dot Four orders odd labels. The even induced graph is edgeless for Bell type. Lemma Two dot Eleven specifies the odd-block coefficient rule.",
+      "dependencies": "Theorem Two dot Four orders odd labels, Lemma Two dot Five gives the even block, and Definition Two dot Nine and Lemma Two dot Eleven state the class and coefficient criterion.",
+      "hypotheses": "The constant coefficient remains odd. The recurrence compares the coefficients at twice the index plus one and at the index using modulus two.",
+      "nonvacuity": "The Pascal generating series with every coefficient one gives such a graph at every order, including the single-vertex odd block at order two.",
+      "quantifiers": "The recurrence quantifies over all nonnegative coefficient indices. The smaller graph on the odd labels in increasing order uses the same series.",
+      "scope_and_credit": "The original authors use the coefficient criterion in this labelled setting. The ordered reading preserves the label of the proposed maximum-degree vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent zero the paper label is two. When the order is one greater than the power of two, the designated vertex is the last label.",
+      "clause": "designated-vertex",
+      "conclusion": "Every vertex is compared with the designated vertex. Any other vertex may tie with it for maximum degree.",
+      "definitions": "Paper labels start at one. The vertex whose label is one more than the selected power of two has the Lean index given by that power.",
+      "dependencies": "The opening of Section Four gives the exponent. Conjecture Four dot Eight on page eighteen gives the designated label.",
+      "hypotheses": "The inclusive lower bound on order minus one puts the designated index strictly below the order, hence in the graph.",
+      "nonvacuity": "In the proper order-two graph from the series with all coefficients one, the designated vertex and the other vertex each have degree one.",
+      "quantifiers": "The same designated label applies to every competing vertex and generating series of a given order.",
+      "scope_and_credit": "Cheon, Jung, Kitaev, and Mojallal designate the vertex. Their separate inertia problem compares counts of eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Comparison of the designated vertex with itself is reflexive. The proper graph of order two has a tie, so the non-strict inequality matters.",
+      "clause": "degree-comparison",
+      "conclusion": "Every competing degree is at most the designated degree. The Lean target states the positive conjecture and permits shared maxima.",
+      "definitions": "Degree is the sum of the binary adjacency row over all graph vertices. The zero diagonal contributes nothing.",
+      "dependencies": "Equation Two gives adjacency, and Section Four uses ordinary vertex degree. The target uses Mathlib for formal power series, arithmetic and finite sums.",
+      "hypotheses": "Both rows belong to the same proper io-decomposable Bell graph, with order, exponent and generating series fixed throughout.",
+      "nonvacuity": "For the admissible graph of order two both vertices have degree one, and the finite sum compares both vertices.",
+      "quantifiers": "Every zero-based natural index below the order is tested, corresponding bijectively to the labels in the original graph.",
+      "scope_and_credit": "Conjecture Four dot Eight compares degrees with every vertex. The preceding source bounds and universal-vertex implications have more limited conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8ba44209cf945302f54c0770471a6da2daec7a7f70a9087b94510ef80911927",
+  "repository": "lean4human/L4H-20261211-083230-C8B3-MaximumDegreeVertexInIsomorphicallyOddBellRiordanGraphs",
+  "reviewer_operation": "site-review-rbPXtK4uL9dXIqgbyiVbTk4YeIqTSGdiI2WsU6TfDO0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit accounts for the order and generating series, the exponent fixed by Section Four, Bell-type labelled adjacency from Equation Two, the properness and odd-decomposition conditions from Section Two, and the designated vertex and full degree comparison on page eighteen. The coefficient condition preserves the ordered finite graph class because all coefficients affecting the finite matrix are retained. The target quantifies over all admitted graphs and competitors and allows ties. Conjecture Four dot Eight is the four original authors’ vertex-degree conjecture.",
+  "source_digest": "b5b6becc014bf94feee6d8486e4dc6ad845f6f680d001c2b9683f640911bff06",
+  "target_id": "proposition"
+}
